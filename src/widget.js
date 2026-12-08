@@ -17,7 +17,7 @@
 
 import { DAY_MS, LIMITS, MOVEMENT_TYPES, WIDGET_ACTIONS } from './constants.js';
 import { message, resolveLanguage, translate } from './i18n.js';
-import { costOver, seasonStart, stockValue } from './cost.js';
+import { costOver, nextBagsCost, seasonStart, stockValue } from './cost.js';
 import { consumedBags, isPalletDelivery } from './ledger.js';
 
 // The two views of the chart, picked per widget instance.
@@ -539,10 +539,15 @@ function buildWidgetContent({ ledger, stats, config, settings = {}, language, st
       icon: 'tag',
     });
     if (stats.dailyRate > 0) {
-      // The next bags burnt are those in stock (first in, first out).
+      // The next bags burnt are the oldest in stock, each lot at its price
+      // (first in, first out), then the next delivery at the last price.
+      const month = nextBagsCost(ledger.movements, stats.dailyRate * DAYS_PER_MONTH, {
+        bagPrice,
+        bagWeight: config.bagWeight,
+      });
       statusItems.push({
         label: t('monthly_cost'),
-        value: formatEuros(stats.dailyRate * DAYS_PER_MONTH * averagePrice, lang),
+        value: formatEuros(month.cost, lang),
         icon: 'credit-card',
       });
     }

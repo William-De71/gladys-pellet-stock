@@ -217,7 +217,10 @@ sauvegardes Gladys et survit à une reconstruction du conteneur.
   saison réglé par widget) et l'action **« Analyser le coût »** additionnent les sacs utilisés sur une période au prix
   de leur lot ; le poids restant suit le poids des sacs de chaque lot. Les sacs sans prix sont indiqués à part.
 - La **valeur du stock** est la somme des lots restants à leur prix payé (`stockValue()` de `src/cost.js`) ; le prix
-  au sac affiché à côté en est la moyenne et sert au coût par mois. Un lot sans prix compte au dernier prix connu.
+  au sac affiché à côté en est la moyenne. Un lot sans prix compte au dernier prix connu.
+- Le **coût par mois** prend les sacs des 30 prochains jours (débit × 30) en premier entré, premier sorti
+  (`nextBagsCost()`) : les lots les plus anciens à leur prix, puis, au-delà du stock, la prochaine livraison au
+  dernier prix.
 - Le **prix au sac** n'est arrondi au centime qu'à l'affichage : les calculs (coût, valeur du stock) gardent le prix
   exact (360 € / 66 sacs = 5,4545… €, affiché 5,45 € ; 9 sacs coûtent 49,09 €).
 - Seules les **livraisons** comptent comme livraisons (repères du graphique, « dernière livraison », « conso depuis

@@ -13,7 +13,7 @@
 // -----------------------------------------------------------------------------
 
 import { LIMITS, MOVEMENT_TYPES, READING_UNITS, SILO_ACTIONS } from './constants.js';
-import { costOver, seasonStart, stockValue } from './cost.js';
+import { costOver, nextBagsCost, seasonStart, stockValue } from './cost.js';
 import { fillPercent } from './device.js';
 import { message, resolveLanguage, translate } from './i18n.js';
 import { StockError } from './ledger.js';
@@ -283,7 +283,13 @@ function buildSiloContent({ ledger, stats, config, settings = {}, language, stoc
     if (stats.dailyRate > 0) {
       statusItems.push({
         label: t('monthly_cost'),
-        value: formatEuros(stats.dailyRate * DAYS_PER_MONTH * kgPrice, lang),
+        value: formatEuros(
+          nextBagsCost(ledger.movements, stats.dailyRate * DAYS_PER_MONTH, {
+            bagPrice: lastPrice,
+            bagWeight: 1,
+          }).cost,
+          lang,
+        ),
         icon: 'credit-card',
       });
     }

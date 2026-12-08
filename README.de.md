@@ -220,8 +220,11 @@ Gladys-Sicherungen und übersteht einen Neuaufbau des Containers.
   Säcke zum Preis ihres Postens zusammen; das Restgewicht folgt dem Sackgewicht jedes Postens. Säcke ohne Preis werden
   gesondert ausgewiesen.
 - Der **Wert des Vorrats** ist die Summe der verbleibenden Posten zu ihrem bezahlten Preis (`stockValue()` in
-  `src/cost.js`); der daneben angezeigte Sackpreis ist ihr Durchschnitt und dient den Kosten pro Monat. Ein Posten
-  ohne Preis zählt zum zuletzt bekannten Preis.
+  `src/cost.js`); der daneben angezeigte Sackpreis ist ihr Durchschnitt. Ein Posten ohne Preis zählt zum zuletzt
+  bekannten Preis.
+- Die **Kosten pro Monat** nehmen die Säcke der nächsten 30 Tage (Tagesverbrauch × 30) nach dem FIFO-Prinzip
+  (`nextBagsCost()`): die ältesten Posten zu ihrem Preis, dann, über den Vorrat hinaus, die nächste Lieferung zum
+  letzten Preis.
 - Der **Sackpreis** wird nur für die Anzeige auf den Cent gerundet: Die Berechnungen (Kosten, Vorratswert) behalten
   den genauen Preis (360 € / 66 Säcke = 5,4545… €, angezeigt 5,45 €; 9 Säcke kosten 49,09 €).
 - Nur **Lieferungen** zählen als Lieferungen (Markierungen im Diagramm, „Letzte Lieferung“, „Seit Lieferung

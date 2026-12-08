@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   costOver,
+  nextBagsCost,
   nextDay,
   parseDay,
   pricePerBag,
@@ -134,6 +135,31 @@ test('costOver: the bags used in the period, at the price of their lot', () => {
   assert.equal(costOver(ledger.movements, daysAgo(155), NOW, CONFIG).cost, 40);
   // The end is excluded.
   assert.equal(costOver(ledger.movements, daysAgo(365), daysAgo(200), CONFIG).bags, 0);
+});
+
+test('nextBagsCost: the oldest lots first, then the next delivery at the last price', () => {
+  // The forum case: 18 bags left at 5,45 €, then 66 bought at 7,38 €.
+  const ledger = buildLedger([
+    [60, 'delivery', 30, 163.5],
+    [40, 'consumption', 12],
+    [20, 'delivery', 66, 487.08],
+  ]).movements;
+  // 21 bags: the 18 at 5,45 €, then 3 at 7,38 €, not 21 at the average price.
+  const month = nextBagsCost(ledger, 21, { bagPrice: 7.38, bagWeight: 15 });
+  assert.equal(month.bags, 21);
+  assert.equal(month.kg, 315);
+  assert.equal(Math.round(month.cost * 100) / 100, 120.24);
+  // A fraction of a bag (a daily rate × 30) is valued as such.
+  assert.equal(nextBagsCost(ledger, 0.5, { bagPrice: 7.38, bagWeight: 15 }).cost, 2.725);
+  // Past the stock: the bags of the next delivery, at the last price.
+  const beyond = nextBagsCost(ledger, 90, { bagPrice: 7.38, bagWeight: 15 });
+  assert.equal(
+    Math.round(beyond.cost * 100) / 100,
+    Math.round((18 * 5.45 + 72 * 7.38) * 100) / 100,
+  );
+  assert.equal(beyond.unpricedBags, 0);
+  // No price known at all: told apart.
+  assert.deepEqual(nextBagsCost([], 4, CONFIG), { bags: 4, kg: 60, cost: 0, unpricedBags: 4 });
 });
 
 test('pricePerBag: of the bags a movement added', () => {

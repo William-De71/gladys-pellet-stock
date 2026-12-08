@@ -162,6 +162,30 @@ function stockValue(movements, config) {
 }
 
 /**
+ * @description What the next bags burnt will cost, first in, first out: the
+ * oldest lots in stock first, each at its price, then — past the stock —
+ * bags of the next delivery, at the last price known.
+ * @param {Array<object>} movements - The ledger movements, oldest first.
+ * @param {number} bags - The bags to burn (a fraction is fine: a daily rate × days).
+ * @param {{bagPrice: number|null, bagWeight: number}} config - The defaults for
+ *   what a lot does not know, and the price of the bags not in stock yet.
+ * @returns {{bags: number, kg: number, cost: number, unpricedBags: number}} See valueBags().
+ * @example
+ * // 18 bags at 5,45 € then 66 at 7,38 €: 21 bags cost 18 × 5,45 + 3 × 7,38.
+ * nextBagsCost(ledger.movements, 21, { bagPrice: 7.38, bagWeight: 15 }); // cost 120.24
+ */
+function nextBagsCost(movements, bags, config) {
+  const { lots } = walkLots(movements);
+  const parts = [];
+  takeOldest(lots, bags, null, parts);
+  const taken = parts.reduce((sum, part) => sum + part.units, 0);
+  if (bags - taken > 0) {
+    parts.push({ units: bags - taken, unitPrice: null, unitWeight: null });
+  }
+  return valueBags(parts, config);
+}
+
+/**
  * @description The bags used over a period, their weight and their cost.
  * @param {Array<object>} movements - The ledger movements, oldest first.
  * @param {Date} start - The start of the period (included).
@@ -240,6 +264,7 @@ export {
   walkLots,
   valueBags,
   stockValue,
+  nextBagsCost,
   costOver,
   seasonStart,
   parseDay,

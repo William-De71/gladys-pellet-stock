@@ -415,6 +415,22 @@ test('widget: a bag price adds the stock value and the monthly cost', () => {
   assert.equal(free['Coût par mois'], undefined);
 });
 
+test('widget: the monthly cost burns the oldest bags first, at their price', () => {
+  // 18 bags left at 5 €, then 66 at 8 €; 1 bag a day over the last 14 days.
+  const ledger = buildLedger([
+    [60, 'delivery', 46, 230],
+    [30, 'consumption', 14],
+    [20, 'delivery', 66, 528],
+    ...Array.from({ length: 14 }, (_, i) => [14 - i, 'consumption', 1]),
+  ]);
+  const rows = Object.fromEntries(
+    byType(contentOf(ledger), 'status')[0].items.map((item) => [item.label, item.value]),
+  );
+  assert.equal(rows['Par jour'], '1 sac/j');
+  // 30 bags: the 18 at 5 €, then 12 at 8 € = 186 €, not 30 at the average price.
+  assert.equal(rows['Coût par mois'], '186\u00a0€');
+});
+
 test('widget: every status row at once still fits the budget', () => {
   const content = contentOf(
     buildLedger([

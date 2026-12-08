@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
+## [1.5.4] - 2026-12-08
+
+### Fixed
+
+- **widget:** estimate the monthly cost first in, first out ([1af4d32](https://github.com/William-De71/gladys-pellet-stock/commit/1af4d3200ee62b7518e8c73f8111525e6fb30c7f))
+
 ## [1.5.3] - 2026-11-22
 
 ### Fixed
@@ -101,6 +107,7 @@ each release from the Conventional Commits: do not edit it by hand.
 
 * enrich the README and add a widget example image ([bfd5023](https://github.com/William-De71/gladys-pellet-stock/commit/bfd5023f327eddedb9cf348cfb0646f5dcaf42f3))
 
+[1.5.4]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.0...v1.5.1

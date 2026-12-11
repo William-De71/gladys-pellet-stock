@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
+## [1.5.5] - 2026-12-11
+
+### Fixed
+
+- make the manifest inside the image readable by Gladys ([2a65315](https://github.com/William-De71/gladys-pellet-stock/commit/2a65315bfefa49adb2207f382609a6cfe81ea794))
+
 ## [1.5.4] - 2026-12-08
 
 ### Fixed
@@ -107,6 +113,7 @@ each release from the Conventional Commits: do not edit it by hand.
 
 * enrich the README and add a widget example image ([bfd5023](https://github.com/William-De71/gladys-pellet-stock/commit/bfd5023f327eddedb9cf348cfb0646f5dcaf42f3))
 
+[1.5.5]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/William-De71/gladys-pellet-stock/compare/v1.5.1...v1.5.2
